@@ -53,8 +53,8 @@ def server():
         srv1.register_default_parser(DefaultParser())
         time.sleep(5)
         logging.info("Sending Init Messages")
-        srv1.send_message(EulynxSignal.pdi_version_check("INTERLOCKING", "99N1"))
-        srv1.send_message(EulynxSignal.initialization_request("INTERLOCKING", "99N1"))
+        srv1.send_message(EulynxSignal.pdi_version_check("INTERLOCKING", "99N1_TECH"))
+        srv1.send_message(EulynxSignal.initialization_request("INTERLOCKING", "99N1_TECH"))
 
         for i in range(100):
             srv1.parse_messages()

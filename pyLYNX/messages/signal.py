@@ -24,6 +24,10 @@ class EulynxSignal(EulynxGeneric):
     protocol_type = bytes.fromhex('30')
 
     @classmethod
+    def pdi_version_check(cls, sender_id: str, receiver_id: str) -> bytes:
+        return EulynxSignal._pdi_version_check(sender_id, receiver_id, 5)
+
+    @classmethod
     def indicate_signal_aspect(cls, sender_id: str, receiver_id: str, signal_aspect: bytes) -> bytes:
         """
         generate command to indicate a signal aspect
@@ -34,8 +38,8 @@ class EulynxSignal(EulynxGeneric):
 
         :return: bytes
         """
-        message = cls.protocol_type       # Protocol Type
-        message += bytes.fromhex('0100')    # Message Type
+        message = cls.protocol_type  # Protocol Type
+        message += bytes.fromhex('0100')  # Message Type
 
         # sender Identifier
         sender_id = sender_id.encode('iso8859-1')
@@ -47,7 +51,8 @@ class EulynxSignal(EulynxGeneric):
 
         message += signal_aspect
 
-        message += bytes.fromhex('02')      # extension of basic aspect type
+        # extension of basic aspect type (FF = dark)
+        message += bytes.fromhex('FF')
         # speed indicator (FF = intended dark)
         message += bytes.fromhex('FF')
         # speed indicator announcements (FF = intended dark)
@@ -62,7 +67,8 @@ class EulynxSignal(EulynxGeneric):
         message += bytes.fromhex('FF')
         # intentionally dark (FF = not applicable)
         message += bytes.fromhex('FF')
-        message += 9 * bytes.fromhex('00')  # national specified
+        # national specified (FE = No information)
+        message += 9 * bytes.fromhex('FE')
 
         return message
 
@@ -77,8 +83,8 @@ class EulynxSignal(EulynxGeneric):
 
         :return: bytes
         """
-        message = cls.protocol_type        # Protocol Type
-        message += bytes.fromhex('0002')    # Message Type
+        message = cls.protocol_type  # Protocol Type
+        message += bytes.fromhex('0200')  # Message Type
 
         # sender Identifier
         sender_id = sender_id.encode('iso8859-1')
@@ -88,6 +94,7 @@ class EulynxSignal(EulynxGeneric):
         receiver = receiver_id.encode('iso8859-1')
         message += receiver + ((20 - len(receiver)) * bytes.fromhex('5f'))
 
+        assert luminosity in [EulynxSignalLuminosity.day, EulynxSignalLuminosity.night, EulynxSignalLuminosity.deleted]
         message += luminosity
 
         return message
@@ -122,7 +129,8 @@ class EulynxSignalParser(EulynxGenericParser):
 
         return False
 
-    def register_indicate_signal_aspect_callback(self, function: Callable[[str, str, bytes, tuple], None], params: tuple) -> None:
+    def register_indicate_signal_aspect_callback(self, function: Callable[[str, str, bytes, tuple], None],
+                                                 params: tuple) -> None:
         """
         Register a callback function for the "indicate signal aspect" EULYNX Message.
 
@@ -133,7 +141,8 @@ class EulynxSignalParser(EulynxGenericParser):
         """
         self.indicate_signal_aspect_callbacks.append((function, params))
 
-    def register_set_luminosity_callback(self, function: Callable[[str, str, bytes, tuple], None], params: tuple) -> None:
+    def register_set_luminosity_callback(self, function: Callable[[str, str, bytes, tuple], None],
+                                         params: tuple) -> None:
         """
         Register a callback function for the "set luminosity" EULYNX Message.
 
