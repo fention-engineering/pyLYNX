@@ -77,15 +77,15 @@ class EulynxTrainDetection(EulynxGeneric):
 
     @classmethod
     def fc(cls, sender_id: str, receiver_id: str, mode: bytes) -> bytes:
-        '''
+        """
         generate command to "Force section status to clear"
 
         :param sender_id: Identifier of the sending instance of the command
-        :param receiver_id: Identifier of the receiving instance of the 
-        :param mode: the FC mode
+        :param receiver_id: Identifier of the receiving instance of the command
+        :param mode: FC mode
 
-        returns bytes 
-        '''
+        :return: bytes
+        """
         message = cls.protocol_type       # Protocol Type
         message += bytes.fromhex('0001')    # Message Type
 
@@ -102,14 +102,14 @@ class EulynxTrainDetection(EulynxGeneric):
 
     @classmethod
     def update_filling_level(cls, sender_id: str, receiver_id: str) -> bytes:
-        '''
+        """
         generate command to request the filling level from the subsystem.
 
         :param sender_id: Identifier of the sending instance of the command
         :param receiver_id: Identifier of the receiving instance of the
 
-        returns bytes 
-        '''
+        :return: bytes
+        """
         message = cls.protocol_type       # Protocol Type
         message += bytes.fromhex('0002')    # Message Type
 
@@ -125,14 +125,14 @@ class EulynxTrainDetection(EulynxGeneric):
 
     @classmethod
     def cancel(cls, sender_id: str, receiver_id: str) -> bytes:
-        '''
+        """
         generate command to force the subsystem to cancel the execution of FC-P and PC-P-A.
 
         :param sender_id: Identifier of the sending instance of the command
         :param receiver_id: Identifier of the receiving instance of the
 
-        returns bytes 
-        '''
+        :return: bytes
+        """
         message = cls.protocol_type       # Protocol Type
         message += bytes.fromhex('0008')    # Message Type
 
@@ -148,14 +148,14 @@ class EulynxTrainDetection(EulynxGeneric):
 
     @classmethod
     def drfc(cls, sender_id: str, receiver_id: str) -> bytes:
-        '''
+        """
         generate command to force the subsystem to change its status to be able to be forced to clear.
 
         :param sender_id: Identifier of the sending instance of the command
         :param receiver_id: Identifier of the receiving instance of the
 
-        returns bytes 
-        '''
+        :return: bytes
+        """
         message = cls.protocol_type       # Protocol Type
         message += bytes.fromhex('0003')    # Message Type
 
@@ -181,20 +181,20 @@ class EulynxTrainDetection(EulynxGeneric):
         disturbance_state: bytes,
         change_trigger: bytes
     ) -> bytes:
-        '''
+        """
         generate message to report the status of the subsystem
 
         :param sender_id: Identifier of the sending instance of the command
-        :param receiver_id: Identifier of the receiving instance of the
-        :param occupancy_status: the occupancy status of the TDS - see TrainDetectionOccupancyState class 
+        :param receiver_id: Identifier of the receiving instance of the command
+        :param occupancy_status: occupancy status of the TDS - see TrainDetectionOccupancyState class
         :param force_clear_ability: the ability of the TDS to be forced to clear - see TrainDetectionForceClearAbility class
         :param filling_level: the filling level of the TDS - use negative value if not applicable
         :param pom_state: state of the power supply - see TrainDetectionPOMState class
         :param disturbance_state: the disturbance state of the TDS - see TrainDetectionDisturbanceState class
         :param change_trigger: the trigger for this message - see TrainDetectionChangeTrigger class
 
-        returns bytes 
-        '''
+        :return: bytes
+        """
         message = cls.protocol_type       # Protocol Type
         message += bytes.fromhex('0007')    # Message Type
 
@@ -220,15 +220,15 @@ class EulynxTrainDetection(EulynxGeneric):
 
     @classmethod
     def command_rejected(cls, sender_id: str, receiver_id: str, reason: bytes) -> bytes:
-        '''
+        """
         generate message to inform requesting system about command rejection.
 
         :param sender_id: Identifier of the sending instance of the command
         :param receiver_id: Identifier of the receiving instance of the
         :param reason: reason for the rejection - see TrainDetectionRejectionReason class
 
-        returns bytes 
-        '''
+        :return: bytes
+        """
         message = cls.protocol_type       # Protocol Type
         message += bytes.fromhex('0006')    # Message Type
 
@@ -246,15 +246,15 @@ class EulynxTrainDetection(EulynxGeneric):
 
     @classmethod
     def fcp_failed(cls, sender_id: str, receiver_id: str, reason: bytes) -> bytes:
-        '''
+        """
         generate message to inform requesting system about failed FC-P execution.
 
         :param sender_id: Identifier of the sending instance of the command
         :param receiver_id: Identifier of the receiving instance of the
         :param reason: reason for the rejection - see TrainDetectionFCFailedReason class
 
-        returns bytes 
-        '''
+        :return: bytes
+        """
         message = cls.protocol_type       # Protocol Type
         message += bytes.fromhex('0010')    # Message Type
 
@@ -272,15 +272,15 @@ class EulynxTrainDetection(EulynxGeneric):
 
     @classmethod
     def fcpa_failed(cls, sender_id: str, receiver_id: str, reason: bytes) -> bytes:
-        '''
+        """
         generate message to inform requesting system about failed FC-P-A execution.
 
         :param sender_id: Identifier of the sending instance of the command
         :param receiver_id: Identifier of the receiving instance of the
         :param reason: reason for the rejection - see TrainDetectionFCFailedReason class
 
-        returns bytes 
-        '''
+        :return: bytes
+        """
         message = cls.protocol_type       # Protocol Type
         message += bytes.fromhex('0011')    # Message Type
 
@@ -298,7 +298,7 @@ class EulynxTrainDetection(EulynxGeneric):
 
     @classmethod
     def additional_information(cls, sender_id: str, receiver_id: str, speed: bytes, diameter: bytes) -> bytes:
-        '''
+        """
         generate message to report additional information.
 
         :param sender_id: Identifier of the sending instance of the command
@@ -309,8 +309,8 @@ class EulynxTrainDetection(EulynxGeneric):
         Attention: according to Eu.SCI-TDS.PDI.[287,674,291,675] speed and wheel diameter
         shall be encoded in Binary Coded Decimal. It can however be defined by national requirements.
 
-        returns bytes 
-        '''
+        :return: bytes
+        """
         message = cls.protocol_type       # Protocol Type
         message += bytes.fromhex('0011')    # Message Type
 
@@ -332,16 +332,16 @@ class EulynxTrainDetection(EulynxGeneric):
 
     @classmethod
     def tdp_status(cls, sender_id: str, receiver_id: str, passing_state: bytes, passing_direction: bytes) -> bytes:
-        '''
+        """
         generate message to report additional information.
 
         :param sender_id: Identifier of the sending instance of the command
-        :param receiver_id: Identifier of the receiving instance of the
-        :param passing_state: the state of passing - see TrainDetectionPassingState class
+        :param receiver_id: Identifier of the receiving instance of the command
+        :param passing_state: state of passing - see TrainDetectionPassingState class
         :param passing_direction: the state of passing - see TrainDetectionPassingDirection class
 
-        returns bytes 
-        '''
+        :return: bytes
+        """
         message = cls.protocol_type       # Protocol Type
         message += bytes.fromhex('0011')    # Message Type
 
@@ -373,34 +373,34 @@ class EulynxTrainDetectionParser(EulynxGenericParser):
         self.tdp_status_callbacks = []
 
     def parse_message(self, message: bytes) -> bool:
-        '''
+        """
         parse a EULYNX message and call the registered callback functions if the message matches the supported types.
 
         :param message: EULYNX message as byte array
 
-        returns True if the message could be parsed successfully, otherwise False
-        '''
-        if (len(message) > 42 and message[0].to_bytes(1,'big') == EulynxTrainDetection.protocol_type):
+        :return: True if the message could be parsed successfully, otherwise False
+        """
+        if len(message) > 42 and message[0].to_bytes(1, 'big') == EulynxTrainDetection.protocol_type:
             sender = message[3:23].decode('iso8859-1').rstrip("_")
             receiver = message[23:43].decode('iso8859-1').rstrip("_")
 
-            if (message[1:3] == bytes.fromhex('0001')):
+            if message[1:3] == bytes.fromhex('0001'):
                 for func in self.fc_callbacks:
                     func[0](sender, receiver, message[43], func[1])
                 return True
-            elif (message[1:3] == bytes.fromhex('0002')):
+            elif message[1:3] == bytes.fromhex('0002'):
                 for func in self.update_filling_level_callbacks:
                     func[0](sender, receiver, func[1])
                 return True
-            elif (message[1:3] == bytes.fromhex('0008')):
+            elif message[1:3] == bytes.fromhex('0008'):
                 for func in self.cancel_callbacks:
                     func[0](sender, receiver, func[1])
                 return True
-            elif (message[1:3] == bytes.fromhex('0003')):
+            elif message[1:3] == bytes.fromhex('0003'):
                 for func in self.drfc_callbacks:
                     func[0](sender, receiver, func[1])
                 return True
-            elif (message[1:3] == bytes.fromhex('0007')):
+            elif message[1:3] == bytes.fromhex('0007'):
                 for func in self.occupancy_status_callbacks:
                     func[0](
                         sender,
@@ -414,23 +414,23 @@ class EulynxTrainDetectionParser(EulynxGenericParser):
                         func[1]
                     )
                 return True
-            elif (message[1:3] == bytes.fromhex('0006')):
+            elif message[1:3] == bytes.fromhex('0006'):
                 for func in self.command_rejected_callbacks:
                     func[0](sender, receiver, message[43], func[1])
                 return True
-            elif (message[1:3] == bytes.fromhex('0010')):
+            elif message[1:3] == bytes.fromhex('0010'):
                 for func in self.fcp_failed_callbacks:
                     func[0](sender, receiver, message[43], func[1])
                 return True
-            elif (message[1:3] == bytes.fromhex('0011')):
+            elif message[1:3] == bytes.fromhex('0011'):
                 for func in self.fcpa_failed_callbacks:
                     func[0](sender, receiver, message[43], func[1])
                 return True
-            elif (message[1:3] == bytes.fromhex('0012')):
+            elif message[1:3] == bytes.fromhex('0012'):
                 for func in self.additional_information_callbacks:
                     func[0](sender, receiver, message[43:45], message[45:], func[1])
                 return True
-            elif (message[1:3] == bytes.fromhex('000B')):
+            elif message[1:3] == bytes.fromhex('000B'):
                 for func in self.fcp_failed_callbacks:
                     func[0](sender, receiver, message[43], message[44], func[1])
                 return True
@@ -438,111 +438,111 @@ class EulynxTrainDetectionParser(EulynxGenericParser):
         return False
 
     def register_fc_callback(self, function: Callable[[str, str, bytes, tuple], None], params: tuple) -> None:
-        '''
+        """
         Register a callback function for the "FC" EULYNX Command.
 
         :param function: Callable that accepts four parameters: sender id, receiver id, fc mode, params
         :param params: tuple of parameters passed to the callable
 
-        returns None
-        '''
+        :return: None
+        """
         self.fc_callbacks.append((function, params))
 
     def register_update_filling_level_callback(self, function: Callable[[str, str, tuple], None], params: tuple) -> None:
-        '''
+        """
         Register a callback function for the "Update Filling Level" EULYNX Command.
 
         :param function: Callable that accepts three parameters: sender id, receiver id, params
         :param params: tuple of parameters passed to the callable
 
-        returns None
-        '''
+        :return: None
+        """
         self.update_filling_level_callbacks.append((function, params))
 
     def register_cancel_callback(self, function: Callable[[str, str, tuple], None], params: tuple) -> None:
-        '''
+        """
         Register a callback function for the "Cancel" EULYNX Command.
 
         :param function: Callable that accepts three parameters: sender id, receiver id, params
         :param params: tuple of parameters passed to the callable
 
-        returns None
-        '''
+        :return: None
+        """
         self.cancel_callbacks.append((function, params))
 
     def register_drfc_callback(self, function: Callable[[str, str, tuple], None], params: tuple) -> None:
-        '''
+        """
         Register a callback function for the "DRFC" EULYNX Command.
 
         :param function: Callable that accepts three parameters: sender id, receiver id, params
         :param params: tuple of parameters passed to the callable
 
-        returns None
-        '''
+        :return: None
+        """
         self.drfc_callbacks.append((function, params))
 
     def register_occupancy_status_callback(self, function: Callable[[str, str, bytes, bytes, int, bytes, bytes, bytes, tuple], None], params: tuple) -> None:
-        '''
+        """
         Register a callback function for the "TVPS Occupancy Status" EULYNX Message.
 
         :param function: Callable that accepts three parameters: sender id, receiver id, occupancy status, force clear ability, filling level, POM Status, Disturbance Status, Change Trigger
         :param params: tuple of parameters passed to the callable
 
-        returns None
-        '''
+        :return: None
+        """
         self.occupancy_status_callbacks.append((function, params))
 
-    def regsiter_command_rejected_callback(self, function: Callable[[str, str, bytes, tuple], None], params: tuple) -> None:
-        '''
+    def register_command_rejected_callback(self, function: Callable[[str, str, bytes, tuple], None], params: tuple) -> None:
+        """
         Register a callback function for the "Command Rejected" EULYNX Message.
 
         :param function: Callable that accepts three parameters: sender id, receiver id, rejection reason, params
         :param params: tuple of parameters passed to the callable
 
-        returns None
-        '''
+        :return: None
+        """
         self.command_rejected_callbacks.append((function, params))
 
     def register_fcp_failed_callback(self, function: Callable[[str, str, bytes, tuple], None], params: tuple) -> None:
-        '''
+        """
         Register a callback function for the "TVPS FC-P failed" EULYNX Message.
 
         :param function: Callable that accepts three parameters: sender id, receiver id, failure reason, params
         :param params: tuple of parameters passed to the callable
 
-        returns None
-        '''
+        :return: None
+        """
         self.fcp_failed_callbacks.append((function, params))
 
     def register_fcpa_failed_callback(self, function: Callable[[str, str, bytes, tuple], None], params: tuple) -> None:
-        '''
+        """
         Register a callback function for the "TVPS FC-P-A failed" EULYNX Message.
 
         :param function: Callable that accepts three parameters: sender id, receiver id, failure reason, params
         :param params: tuple of parameters passed to the callable
 
-        returns None
-        '''
+        :return: None
+        """
         self.fcpa_failed_callbacks.append((function, params))
 
-    def regsiter_additional_information_callback(self, function: Callable[[str, str, bytes, bytes, tuple], None], params: tuple) -> None:
-        '''
+    def register_additional_information_callback(self, function: Callable[[str, str, bytes, bytes, tuple], None], params: tuple) -> None:
+        """
         Register a callback function for the "Additional Information" EULYNX Message.
 
         :param function: Callable that accepts three parameters: sender id, receiver id, speed, wheel diameter, params
         :param params: tuple of parameters passed to the callable
 
-        returns None
-        '''
+        :return: None
+        """
         self.additional_information_callbacks.append((function, params))
 
     def register_tdp_status_callback(self, function: Callable[[str, str, bytes, bytes, tuple], None], params: tuple) -> None:
-        '''
+        """
         Register a callback function for the "TDP Status" EULYNX Message.
 
         :param function: Callable that accepts three parameters: sender id, receiver id, passing state, passing direction, params
         :param params: tuple of parameters passed to the callable
 
-        returns None
-        '''
+        :return: None
+        """
         self.tdp_status_callbacks.append((function, params))

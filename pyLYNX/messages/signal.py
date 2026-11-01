@@ -25,14 +25,15 @@ class EulynxSignal(EulynxGeneric):
 
     @classmethod
     def indicate_signal_aspect(cls, sender_id: str, receiver_id: str, signal_aspect: bytes) -> bytes:
-        '''
+        """
         generate command to indicate a signal aspect
 
         :param sender_id: Identifier of the sending instance of the command
         :param receiver_id: Identifier of the receiving instance of the command
+        :param signal_aspect: Aspect to indicate
 
-        returns bytes 
-        '''
+        :return: bytes
+        """
         message = cls.protocol_type       # Protocol Type
         message += bytes.fromhex('0100')    # Message Type
 
@@ -47,13 +48,13 @@ class EulynxSignal(EulynxGeneric):
         message += signal_aspect
 
         message += bytes.fromhex('02')      # extension of basic aspect type
-        # speed indicator (FF = intendet dark)
+        # speed indicator (FF = intended dark)
         message += bytes.fromhex('FF')
-        # speed indicator announcements (FF = intendet dark)
+        # speed indicator announcements (FF = intended dark)
         message += bytes.fromhex('FF')
-        # direction indicator (FF = intendet dark)
+        # direction indicator (FF = intended dark)
         message += bytes.fromhex('FF')
-        # direction indicator announcements (FF = intendet dark)
+        # direction indicator announcements (FF = intended dark)
         message += bytes.fromhex('FF')
         # downgrade information (FF = not applicable)
         message += bytes.fromhex('FF')
@@ -67,14 +68,15 @@ class EulynxSignal(EulynxGeneric):
 
     @classmethod
     def set_luminosity(cls, sender_id: str, receiver_id: str, luminosity: bytes) -> bytes:
-        '''
+        """
         generate command to indicate a signal aspect
 
         :param sender_id: Identifier of the sending instance of the command
         :param receiver_id: Identifier of the receiving instance of the command
+        :param luminosity: luminosity to set
 
-        returns bytes 
-        '''
+        :return: bytes
+        """
         message = cls.protocol_type        # Protocol Type
         message += bytes.fromhex('0002')    # Message Type
 
@@ -97,21 +99,21 @@ class EulynxSignalParser(EulynxGenericParser):
         self.set_luminosity_callbacks = []
 
     def parse_message(self, message: bytes) -> bool:
-        '''
+        """
         parse a EULYNX message and call the registered callback functions if the message matches the supported types.
 
         :param message: EULYNX message as byte array
 
-        returns True if the message could be parsed successfully, otherwise False
-        '''
-        if (message[:3] == EulynxSignal.protocol_type + bytes.fromhex('0100')):
+        :return: True if the message could be parsed successfully, otherwise False
+        """
+        if message[:3] == EulynxSignal.protocol_type + bytes.fromhex('0100'):
             for func in self.indicate_signal_aspect_callbacks:
                 sender = message[3:23].decode('iso8859-1').rstrip("_")
                 receiver = message[23:43].decode('iso8859-1').rstrip("_")
                 func[0](sender, receiver, bytes([message[43]]), func[1])
             return True
 
-        elif (message[:3] == EulynxSignal.protocol_type + bytes.fromhex('0002')):
+        elif message[:3] == EulynxSignal.protocol_type + bytes.fromhex('0002'):
             for func in self.indicate_signal_aspect_callbacks:
                 sender = message[3:23].decode('iso8859-1').rstrip("_")
                 receiver = message[23:43].decode('iso8859-1').rstrip("_")
@@ -121,23 +123,23 @@ class EulynxSignalParser(EulynxGenericParser):
         return False
 
     def register_indicate_signal_aspect_callback(self, function: Callable[[str, str, bytes, tuple], None], params: tuple) -> None:
-        '''
+        """
         Register a callback function for the "indicate signal aspect" EULYNX Message.
 
         :param function: callable that accepts four parameters: sender id, receiver id, basic signal aspect and tuple of parameters
         :param params: tuple of parameters passed to the callable
 
-        returns None
-        '''
+        :return: None
+        """
         self.indicate_signal_aspect_callbacks.append((function, params))
 
     def register_set_luminosity_callback(self, function: Callable[[str, str, bytes, tuple], None], params: tuple) -> None:
-        '''
+        """
         Register a callback function for the "set luminosity" EULYNX Message.
 
-        :param function: Callable that accepts three parameters: sender id, receiver id, luminosity value and tuple of paramters
+        :param function: Callable that accepts three parameters: sender id, receiver id, luminosity value and tuple of parameters
         :param params: tuple of parameters passed to the callable
 
-        returns None
-        '''
+        :return: None
+        """
         self.set_luminosity_callbacks.append((function, params))

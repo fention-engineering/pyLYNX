@@ -1,4 +1,6 @@
 import abc
+from abc import ABC
+
 
 class EulynxGeneric:
     protocol_type = bytes.fromhex('00')
@@ -35,16 +37,16 @@ class EulynxGeneric:
 
         return message
 
-class EulynxGenericParser:
+class EulynxGenericParser(ABC):
     __metaclass__ = abc.ABCMeta
 
-    @abc.abstractclassmethod
+    @abc.abstractmethod
     def parse_message(self, message: bytes) -> bool:
-        '''
+        """
         parse a EULYNX message
 
-        @param message EULYNX message as byte array
+        :param message EULYNX message as byte array
 
-        @returns True if the message could be parsed successfully, otherwise False
-        '''
+        :return: True if the message could be parsed successfully, otherwise False
+        """
         return False
